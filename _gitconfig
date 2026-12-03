@@ -1,0 +1,5 @@
+# Installed as ~/.config/git/config. Git also reads ~/.gitconfig, so per-machine
+# settings (like the gh credential helper) stay there and out of this repo.
+[user]
+	name = siliconjesus
+	email = siliconjesus@gmail.com
