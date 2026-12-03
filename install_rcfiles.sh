@@ -9,4 +9,7 @@ cp _conkyrc ~/.conkyrc
 cp _inputrc ~/.inputrc
 mkdir -p ~/.config/git
 cp _gitconfig ~/.config/git/config
+mkdir -p ~/.claude
+cp _claude/settings.json ~/.claude/settings.json
+cp _claude/statusline.sh ~/.claude/statusline.sh
 . ~/.bashrc
