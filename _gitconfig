@@ -3,3 +3,14 @@
 [user]
 	name = siliconjesus
 	email = siliconjesus@gmail.com
+[init]
+	defaultBranch = main
+[core]
+	editor = vim
+[pull]
+	# Refuse to create surprise merge commits; rebase or merge explicitly
+	ff = only
+[push]
+	autoSetupRemote = true
+[fetch]
+	prune = true

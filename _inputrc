@@ -1,0 +1,17 @@
+# Readline settings: line editing in bash, python, psql, gdb, ...
+# Keep the system defaults (Home/End, Ctrl+arrow word jumps, ...)
+$include /etc/inputrc
+
+# Type the start of a command, then Up/Down cycles through only the
+# history entries that begin with it
+"\e[A": history-search-backward
+"\e[B": history-search-forward
+
+# Tab completion ignores case: "doc<Tab>" finds "Documents"
+set completion-ignore-case on
+
+# Show all matches on the first Tab instead of beeping first
+set show-all-if-ambiguous on
+
+# Mark directories, links, etc. in completion lists, like ls -F
+set visible-stats on

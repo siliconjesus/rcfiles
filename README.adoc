@@ -15,14 +15,39 @@ You're free to use this as a starting point, or as a complement to your existing
 
 |`_bashrc`    |`~/.bashrc`
 |`_vimrc`     |`~/.vimrc`
+|`_inputrc`   |`~/.inputrc`
 |`_gitconfig` |`~/.config/git/config` (per-machine settings stay in `~/.gitconfig`)
 |`_conkyrc`   |`~/.conkyrc`
 |===
+
+== What's in them
+
+`.bashrc`::
+A colored prompt (red username when root), color `ls`, a `df` that hides systemd's tmpfs mounts,
+`~/.local/bin` on `PATH`, and long timestamped history that
+isn't lost when several terminals close.
+Anything specific to one host goes in `~/.bashrc.d/`, which is loaded last.
+
+`.vimrc`::
+Line numbers, status line, search highlighting, and smart-case incremental search. YAML files get
+2-space indents with spaces, which keeps Ansible and yamllint happy.
+
+`.inputrc`::
+Type the start of a command and press Up/Down to step through only the history that matches.
+Tab completion ignores case and lists all matches on the first press.
+
+`.gitconfig`::
+My identity, `main` as the default branch, fast-forward-only pulls, `push` that sets the upstream
+for new branches, and pruning of deleted remote branches on fetch.
 
 == Install
 
 Run `./install_rcfiles.sh` from the repo. It copies the files into place and creates
 `~/.local/bin`, which `.bashrc` adds to `PATH`.
+
+On my own workstations, the `dotfiles` role in
+https://github.com/siliconjesus/ansible-workstation[ansible-workstation] clones this repo to
+`~/src/rcfiles` and symlinks the files instead, so a `git pull` there updates them in place.
 
 == Supported systems
 
@@ -32,4 +57,5 @@ Run `./install_rcfiles.sh` from the repo. It copies the files into place and cre
 * macOS
 * Limited support for other UNIX systems that use bash
 
-Colors are chosen to stay readable with red/green colorblindness.
+Colors are chosen to stay readable with red/green colorblindness: in `ls`, directories are
+magenta and links are cyan.

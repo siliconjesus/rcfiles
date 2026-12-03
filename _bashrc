@@ -78,6 +78,16 @@ fi
 #	PATH=/usr/local/bin;/usr/local/opt/coreutils/libexec/gnubin:$PATH
 #fi
 
+#### History ####
+
+# Keep lots of history, skip duplicates and lines starting with a space,
+# timestamp entries, and append rather than overwrite when shells close.
+HISTSIZE=10000
+HISTFILESIZE=20000
+HISTCONTROL=ignoreboth
+HISTTIMEFORMAT="%F %T  "
+shopt -s histappend
+
 #### Optional Paths ####
 
 for PATHDIR in ~/minishift ~/.local/bin
@@ -91,3 +101,12 @@ done
 export PAGER=more
 export EDITOR=vim
 export PATH
+
+# Per-host additions (and anything Ansible drops in) go in ~/.bashrc.d/
+# rather than this shared file. Loaded last so they can override it.
+if [ -d ~/.bashrc.d ]; then
+	for rc in ~/.bashrc.d/*; do
+		[ -f "$rc" ] && . "$rc"
+	done
+	unset rc
+fi
