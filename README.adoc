@@ -1,10 +1,35 @@
-These are my personal .bashrc and .vimrc files.  After years of losing them when I changed jobs
-or whenever I lost a computer, I decided to take those files and just place them in github for 
-me to be able to go back to whenever I wanted.  These are exteremly simple files.  By .bashrc used
-to have all sorts of crazy crap in it, but this is what I've found I need on a day to day basis.
+= rcfiles
 
-You're free to use this as a starting point, or as a compliment to your existing bashrc.  It works
-so far in RHEL/CentOS 5,6,7,8 Ubuntu 12.04LTS to now, ArchLinux, SuSE and every other variant of Linux
-I've had access to and time to play with.  It works well with Solaris 6 -> 10 and OpenSolaris 11.  
-Lately I've been tweaking it to work with MacOSX and Windows10 bash shell.  I welcome input to these
-simple scripts at siliconjesus@gmail.com .
+These are my personal shell, vim and git settings. After years of losing them when I changed jobs
+or whenever I lost a computer, I put them on GitHub so I can go back to them whenever I want.
+They're extremely simple files. My .bashrc used to have all sorts of crazy crap in it, but this is
+what I've found I need on a day to day basis.
+
+You're free to use this as a starting point, or as a complement to your existing bashrc.
+
+== Files
+
+[cols="1,2"]
+|===
+|Repo file |Installed as
+
+|`_bashrc`    |`~/.bashrc`
+|`_vimrc`     |`~/.vimrc`
+|`_gitconfig` |`~/.config/git/config` (per-machine settings stay in `~/.gitconfig`)
+|`_conkyrc`   |`~/.conkyrc`
+|===
+
+== Install
+
+Run `./install_rcfiles.sh` from the repo. It copies the files into place and creates
+`~/.local/bin`, which `.bashrc` adds to `PATH`.
+
+== Supported systems
+
+* RHEL 5 through RHEL 10
+* Fedora through 45
+* Most other Linux distributions
+* macOS
+* Limited support for other UNIX systems that use bash
+
+Colors are chosen to stay readable with red/green colorblindness.

@@ -45,7 +45,7 @@ then
 	OSLOGO=🐧
 elif [ "$(uname)" == "Darwin" ]
 then
-        OSLOGO=APPLE
+        OSLOGO=🍎
 else
         OSLOGO="" # Default to nothing.        
 fi
@@ -64,11 +64,14 @@ unalias ll 2>/dev/null
 unalias l. 2>/dev/null
 unalias rm 2>/dev/null
 
-# Add aliases for ls
-alias ls="ls --color=auto"
+# GNU-only aliases. macOS's BSD ls and df don't take these options,
+# and its ls alias is set near the top of this file.
+if [ "$(uname)" != "Darwin" ]; then
+	alias ls="ls --color=auto"
 
-# systemd adds a bunch of mounts, supress them in df
-alias df="df -x tmpfs -x devtmpfs -x efivarfs"
+	# systemd adds a bunch of mounts, supress them in df
+	alias df="df -x tmpfs -x devtmpfs -x efivarfs"
+fi
 
 #Support for MacOS brew installation path of gnu utilities
 #if [ "$(uname)" == "Darwin" ] && [ -d /usr/local/opt/coreutils/libexec/gnubin ]; then
