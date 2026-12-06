@@ -20,7 +20,7 @@ METRICS = [("total", "All tokens (incl. cache reads)"),
            ("fresh", "Fresh tokens (excl. cache reads)"),
            ("output", "Output tokens only")]
 REFRESH_TICKS = 15  # on_tick fires ~1/s
-HOST = ["flatpak-spawn", "--host"]  # StreamController runs in a flatpak
+HOST = ["flatpak-spawn", "--host", f"--directory={os.path.expanduser('~')}"]  # StreamController runs in a flatpak
 DEFAULT_LAUNCH = "ptyxis --new-window -d {dir} -- bash -lc claude"
 
 GREEN = [30, 110, 50, 255]

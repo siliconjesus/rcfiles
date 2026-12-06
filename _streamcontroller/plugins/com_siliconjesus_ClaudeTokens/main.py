@@ -9,6 +9,7 @@ from src.backend.PluginManager.ActionInputSupport import ActionInputSupport
 sys.path.append(os.path.dirname(__file__))
 from .actions.TokenMonitor import TokenMonitor
 from .actions.PageNav import PageUp, PageHome, PageDown
+from .actions.GPU import GPUGraph, GPUTemp, VRAM
 
 
 class ClaudeTokensPlugin(PluginBase):
@@ -27,7 +28,10 @@ class ClaudeTokensPlugin(PluginBase):
         ))
         for cls, suffix, name in ((PageUp, "PageUp", "Page Up"),
                                   (PageHome, "PageHome", "Home Page"),
-                                  (PageDown, "PageDown", "Page Down")):
+                                  (PageDown, "PageDown", "Page Down"),
+                                  (GPUGraph, "GPUGraph", "GPU Graph"),
+                                  (GPUTemp, "GPUTemp", "GPU Temp"),
+                                  (VRAM, "VRAM", "GPU VRAM")):
             self.add_action_holder(ActionHolder(
                 plugin_base=self,
                 action_base=cls,

@@ -243,6 +243,96 @@
                     "background-control-action": 0
                 }
             }
+        },
+        "1x1": {
+            "states": {
+                "0": {
+                    "actions": [
+                        {
+                            "id": "com_siliconjesus_ClaudeTokens::GPUGraph",
+                            "settings": {}
+                        }
+                    ],
+                    "image-control-action": 0,
+                    "label-control-actions": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "background-control-action": 0,
+                    "background": {
+                        "color": [
+                            38,
+                            110,
+                            60,
+                            255
+                        ]
+                    },
+                    "media": {
+                        "size": 1.0
+                    }
+                }
+            }
+        },
+        "2x1": {
+            "states": {
+                "0": {
+                    "actions": [
+                        {
+                            "id": "com_siliconjesus_ClaudeTokens::GPUTemp",
+                            "settings": {}
+                        }
+                    ],
+                    "image-control-action": 0,
+                    "label-control-actions": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "background-control-action": 0,
+                    "background": {
+                        "color": [
+                            38,
+                            110,
+                            60,
+                            255
+                        ]
+                    },
+                    "media": {
+                        "size": 1.0
+                    }
+                }
+            }
+        },
+        "3x1": {
+            "states": {
+                "0": {
+                    "actions": [
+                        {
+                            "id": "com_siliconjesus_ClaudeTokens::VRAM",
+                            "settings": {}
+                        }
+                    ],
+                    "image-control-action": 0,
+                    "label-control-actions": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "background-control-action": 0,
+                    "background": {
+                        "color": [
+                            38,
+                            110,
+                            60,
+                            255
+                        ]
+                    },
+                    "media": {
+                        "size": 1.0
+                    }
+                }
+            }
         }
     }
 }

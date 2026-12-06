@@ -59,7 +59,9 @@ percentage of the 5-hour (or, after a press, weekly) limit used on top, tokens u
 and the time until the limit resets on the bottom. Pressing it when Claude Code isn't running opens
 `claude` in a new Ptyxis window; the directory and command can be changed in the key's settings.
 The same plugin provides Page Up, Home and Page Down keys for the right-hand column. Pages go in
-order Default first, then the rest alphabetically, so name them `1 Homelab`, `2 Audio` and so on. The background turns amber at 50% and red at
+order Default first, then the rest alphabetically, so name them `1 Homelab`, `2 Audio` and so on.
+There are also GPU Graph, GPU Temp and GPU VRAM keys for an NVIDIA card. One `nvidia-smi` process,
+reporting once a second, feeds all three. The background turns amber at 50% and red at
 80%. The other keys use plugins from the StreamController store: OS, Deck, VolumeMixer,
 AudioControl, Clocks, Speedtest and Media. Install those from the store.
 
