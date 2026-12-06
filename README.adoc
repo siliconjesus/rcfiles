@@ -56,7 +56,8 @@ My Stream Deck MK.2 layout for https://flathub.org/apps/com.core447.StreamContro
 on Linux: CPU, CPU temperature, RAM, a speed test, a clock, a volume mixer page, and a Claude Code
 token key. The token key comes from my own plugin, `com_siliconjesus_ClaudeTokens`. It shows the
 percentage of the 5-hour (or, after a press, weekly) limit used on top, tokens used in the middle,
-and the time until the limit resets on the bottom. The background turns amber at 50% and red at
+and the time until the limit resets on the bottom. Pressing it when Claude Code isn't running opens
+`claude` in a new Ptyxis window; the directory and command can be changed in the key's settings. The background turns amber at 50% and red at
 80%. The other keys use plugins from the StreamController store: OS, Deck, VolumeMixer,
 AudioControl, Clocks, Speedtest and Media. Install those from the store.
 

@@ -1,6 +1,8 @@
 import os
+import subprocess
 import sys
 import threading
+import time
 
 from src.backend.PluginManager.ActionBase import ActionBase
 
@@ -18,6 +20,8 @@ METRICS = [("total", "All tokens (incl. cache reads)"),
            ("fresh", "Fresh tokens (excl. cache reads)"),
            ("output", "Output tokens only")]
 REFRESH_TICKS = 15  # on_tick fires ~1/s
+HOST = ["flatpak-spawn", "--host"]  # StreamController runs in a flatpak
+DEFAULT_LAUNCH = "ptyxis --new-window -d {dir} -- bash -lc claude"
 
 GREEN = [30, 110, 50, 255]
 AMBER = [160, 110, 0, 255]
@@ -49,7 +53,33 @@ class TokenMonitor(ActionBase):
             self._kick()
 
     def on_key_down(self):
-        # press toggles between the 5-hour and weekly limit
+        # Claude not running -> open it in a terminal; running -> toggle 5h/weekly
+        threading.Thread(target=self._press, daemon=True).start()
+
+    def _claude_running(self):
+        try:
+            r = subprocess.run(HOST + ["pgrep", "-x", "claude"],
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=5)
+            return r.returncode == 0
+        except Exception:
+            return True  # can't tell; fall back to toggling rather than spawning windows
+
+    def _press(self):
+        if not self._claude_running():
+            if time.time() - getattr(self, "_launched_at", 0) < 15:
+                return  # debounce: launch already in progress
+            self._launched_at = time.time()
+            s = self.get_settings()
+            d = os.path.expanduser(s.get("launch_dir") or "~")
+            cmd = (s.get("launch_cmd") or DEFAULT_LAUNCH).replace("{dir}", d)
+            try:
+                subprocess.Popen(HOST + ["bash", "-c", cmd],
+                                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                                 start_new_session=True)
+                self.set_bottom_label("starting", font_size=12)
+            except Exception as e:
+                self.set_bottom_label(type(e).__name__[:10], font_size=10)
+            return
         s = self.get_settings()
         keys = [w[0] for w in WINDOWS]
         cur = _window(s)[0]
@@ -108,7 +138,19 @@ class TokenMonitor(ActionBase):
         m = s.get("metric", "total")
         self.metric_row.set_selected(mkeys.index(m) if m in mkeys else 0)
         self.metric_row.connect("notify::selected", self._on_metric)
-        return [self.window_row, self.metric_row]
+        self.dir_row = Adw.EntryRow(title="Launch in directory (when Claude isn't running)")
+        self.dir_row.set_text(s.get("launch_dir", "~"))
+        self.dir_row.connect("changed", self._on_entry, "launch_dir")
+
+        self.cmd_row = Adw.EntryRow(title="Launch command ({dir} = directory above)")
+        self.cmd_row.set_text(s.get("launch_cmd", DEFAULT_LAUNCH))
+        self.cmd_row.connect("changed", self._on_entry, "launch_cmd")
+        return [self.window_row, self.metric_row, self.dir_row, self.cmd_row]
+
+    def _on_entry(self, row, key):
+        s = self.get_settings()
+        s[key] = row.get_text()
+        self.set_settings(s)
 
     def _on_window(self, row, *_):
         s = self.get_settings()
