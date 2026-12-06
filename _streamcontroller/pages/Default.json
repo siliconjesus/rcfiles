@@ -151,11 +151,11 @@
                 "0": {
                     "actions": [
                         {
-                            "id": "com_core447_Clocks::AnalogClock",
+                            "id": "com_siliconjesus_ClaudeTokens::PageDown",
                             "settings": {}
                         }
                     ],
-                    "image-control-action": null,
+                    "image-control-action": 0,
                     "label-control-actions": [
                         0,
                         0,
@@ -172,9 +172,66 @@
                         {
                             "id": "com_siliconjesus_ClaudeTokens::TokenMonitor",
                             "settings": {
-                                "window": "5h",
+                                "window": "7d",
                                 "metric": "total"
                             }
+                        }
+                    ],
+                    "image-control-action": 0,
+                    "label-control-actions": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "background-control-action": 0
+                }
+            }
+        },
+        "3x2": {
+            "states": {
+                "0": {
+                    "actions": [
+                        {
+                            "id": "com_core447_Clocks::AnalogClock",
+                            "settings": {}
+                        }
+                    ],
+                    "image-control-action": null,
+                    "label-control-actions": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "background-control-action": 0
+                }
+            }
+        },
+        "4x0": {
+            "states": {
+                "0": {
+                    "actions": [
+                        {
+                            "id": "com_siliconjesus_ClaudeTokens::PageUp",
+                            "settings": {}
+                        }
+                    ],
+                    "image-control-action": 0,
+                    "label-control-actions": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "background-control-action": 0
+                }
+            }
+        },
+        "4x1": {
+            "states": {
+                "0": {
+                    "actions": [
+                        {
+                            "id": "com_siliconjesus_ClaudeTokens::PageHome",
+                            "settings": {}
                         }
                     ],
                     "image-control-action": 0,

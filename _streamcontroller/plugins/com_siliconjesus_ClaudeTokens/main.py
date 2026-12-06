@@ -8,6 +8,7 @@ from src.backend.PluginManager.ActionInputSupport import ActionInputSupport
 
 sys.path.append(os.path.dirname(__file__))
 from .actions.TokenMonitor import TokenMonitor
+from .actions.PageNav import PageUp, PageHome, PageDown
 
 
 class ClaudeTokensPlugin(PluginBase):
@@ -24,6 +25,20 @@ class ClaudeTokensPlugin(PluginBase):
                 Input.Touchscreen: ActionInputSupport.UNTESTED,
             },
         ))
+        for cls, suffix, name in ((PageUp, "PageUp", "Page Up"),
+                                  (PageHome, "PageHome", "Home Page"),
+                                  (PageDown, "PageDown", "Page Down")):
+            self.add_action_holder(ActionHolder(
+                plugin_base=self,
+                action_base=cls,
+                action_id_suffix=suffix,
+                action_name=name,
+                action_support={
+                    Input.Key: ActionInputSupport.SUPPORTED,
+                    Input.Dial: ActionInputSupport.UNTESTED,
+                    Input.Touchscreen: ActionInputSupport.UNTESTED,
+                },
+            ))
         self.register(
             plugin_name="Claude Tokens",
             github_repo="https://github.com/siliconjesus/streamcontroller-claude-tokens",
