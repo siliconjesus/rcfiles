@@ -2,6 +2,12 @@
 # Claude Code status line: model, current dir, context-window usage, plan usage.
 input=$(cat)
 
+# Cache plan limits for the Stream Deck token monitor (StreamController plugin).
+rl=$(jq -c '.rate_limits // empty' <<<"$input" 2>/dev/null)
+if [[ -n "$rl" && "$rl" != "null" ]]; then
+  printf '%s\n' "$rl" > ~/.claude/rate_limits.json.tmp && mv -f ~/.claude/rate_limits.json.tmp ~/.claude/rate_limits.json
+fi
+
 model=$(jq -r '.model.display_name // "Claude"' <<<"$input")
 dir=$(jq -r '.workspace.current_dir // .cwd // ""' <<<"$input")
 dir=${dir/#$HOME/\~}

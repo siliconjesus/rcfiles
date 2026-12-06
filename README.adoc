@@ -21,6 +21,7 @@ You're free to use this as a starting point, or as a complement to your existing
 |`_conkyrc`   |`~/.conkyrc`
 |`_claude/settings.json` |`~/.claude/settings.json`
 |`_claude/statusline.sh` |`~/.claude/statusline.sh`
+|`_streamcontroller/` |`~/.var/app/com.core447.StreamController/data/` (Stream Deck)
 |===
 
 == What's in them
@@ -47,7 +48,17 @@ for new branches, and pruning of deleted remote branches on fetch.
 Claude Code settings: the dark theme and a status line that shows the model, the current
 directory, how full the context window is, and, on Pro/Max plans, how much of the 5-hour and
 weekly usage limits I've used and when each resets. Each figure turns yellow at 50% and red at
-80%. The status line script needs `jq`.
+80%. The status line script needs `jq`. It also saves the usage limits to
+`~/.claude/rate_limits.json` for the Stream Deck token key.
+
+Stream Deck::
+My Stream Deck MK.2 layout for https://flathub.org/apps/com.core447.StreamController[StreamController]
+on Linux: CPU, CPU temperature, RAM, a speed test, a clock, a volume mixer page, and a Claude Code
+token key. The token key comes from my own plugin, `com_siliconjesus_ClaudeTokens`. It shows the
+percentage of the 5-hour (or, after a press, weekly) limit used on top, tokens used in the middle,
+and the time until the limit resets on the bottom. The background turns amber at 50% and red at
+80%. The other keys use plugins from the StreamController store: OS, Deck, VolumeMixer,
+AudioControl, Clocks, Speedtest and Media. Install those from the store.
 
 == Install
 

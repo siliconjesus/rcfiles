@@ -1,0 +1,12 @@
+{
+    "version": "1.0.0",
+    "id": "com_siliconjesus_ClaudeTokens",
+    "name": "Claude Tokens",
+    "descriptions": {"en_US": "Show Claude Code token usage from ~/.claude/projects logs."},
+    "short-descriptions": {"en_US": "Claude Code token monitor"},
+    "tags": ["Utility"],
+    "minimum-app-version": "1.0.0",
+    "app-version": "1.5.0-beta",
+    "description": "Show Claude Code token usage from ~/.claude/projects logs.",
+    "short-description": "Claude Code token monitor"
+}

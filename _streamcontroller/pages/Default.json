@@ -1,0 +1,191 @@
+{
+    "brightness": {
+        "value": 75
+    },
+    "keys": {
+        "0x0": {
+            "states": {
+                "0": {
+                    "actions": [
+                        {
+                            "id": "com_core447_DeckPlugin::ChangePage",
+                            "settings": {
+                                "selected_page": "/home/siliconjesus/.var/app/com.core447.StreamController/data/plugins/com_core447_VolumeMixer/pages/VolumeMixer.json",
+                                "deck_number": "A00SA5202LS90W"
+                            }
+                        }
+                    ],
+                    "image-control-action": 0,
+                    "label-control-actions": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "background-control-action": 0
+                }
+            }
+        },
+        "1x0": {
+            "states": {
+                "0": {
+                    "actions": [
+                        {
+                            "id": "com_core447_OSPlugin::CPU_Graph",
+                            "settings": {}
+                        }
+                    ],
+                    "image-control-action": 0,
+                    "label-control-actions": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "background-control-action": 0,
+                    "background": {
+                        "color": [
+                            26,
+                            95,
+                            180,
+                            255
+                        ]
+                    },
+                    "media": {
+                        "size": 1.0
+                    },
+                    "labels": {
+                        "top": {
+                            "text": "CPU %",
+                            "font-family": "Lato",
+                            "style": "normal",
+                            "font-size": 15.0,
+                            "font-weight": 500
+                        }
+                    }
+                }
+            }
+        },
+        "2x0": {
+            "states": {
+                "0": {
+                    "actions": [
+                        {
+                            "id": "com_core447_OSPlugin::CPUTemp",
+                            "settings": {}
+                        }
+                    ],
+                    "image-control-action": 0,
+                    "label-control-actions": [
+                        null,
+                        0,
+                        0
+                    ],
+                    "background-control-action": 0,
+                    "background": {
+                        "color": [
+                            26,
+                            95,
+                            180,
+                            255
+                        ]
+                    }
+                }
+            }
+        },
+        "3x0": {
+            "states": {
+                "0": {
+                    "actions": [
+                        {
+                            "id": "com_core447_OSPlugin::RAM",
+                            "settings": {}
+                        },
+                        {
+                            "id": "com_core447_OSPlugin::RAM_Graph",
+                            "settings": {}
+                        }
+                    ],
+                    "image-control-action": 0,
+                    "label-control-actions": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "background-control-action": 0,
+                    "background": {
+                        "color": [
+                            119,
+                            118,
+                            123,
+                            255
+                        ]
+                    },
+                    "labels": {
+                        "top": {
+                            "text": "RAM"
+                        }
+                    }
+                }
+            }
+        },
+        "0x2": {
+            "states": {
+                "0": {
+                    "actions": [
+                        {
+                            "id": "com_core447_Speedtest::Speedtest",
+                            "settings": {}
+                        }
+                    ],
+                    "image-control-action": 0,
+                    "label-control-actions": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "background-control-action": 0
+                }
+            }
+        },
+        "4x2": {
+            "states": {
+                "0": {
+                    "actions": [
+                        {
+                            "id": "com_core447_Clocks::AnalogClock",
+                            "settings": {}
+                        }
+                    ],
+                    "image-control-action": null,
+                    "label-control-actions": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "background-control-action": 0
+                }
+            }
+        },
+        "0x1": {
+            "states": {
+                "0": {
+                    "actions": [
+                        {
+                            "id": "com_siliconjesus_ClaudeTokens::TokenMonitor",
+                            "settings": {
+                                "window": "5h",
+                                "metric": "total"
+                            }
+                        }
+                    ],
+                    "image-control-action": 0,
+                    "label-control-actions": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "background-control-action": 0
+                }
+            }
+        }
+    }
+}

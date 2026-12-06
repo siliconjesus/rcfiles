@@ -1,0 +1,14 @@
+{
+    "screensaver": {
+        "enable": false,
+        "path": null,
+        "loop": false,
+        "fps": 30,
+        "time-delay": 5,
+        "brightness": 30,
+        "media-path": null,
+        "source": "file",
+        "folder-path": "",
+        "rotation-interval": 5
+    }
+}
