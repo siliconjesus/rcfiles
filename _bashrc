@@ -90,7 +90,7 @@ shopt -s histappend
 
 #### Optional Paths ####
 
-for PATHDIR in ~/minishift ~/.local/bin
+for PATHDIR in ~/minishift ~/.local/bin ~/.lmstudio/bin
 do
         if [ -d $PATHDIR ]
         then
